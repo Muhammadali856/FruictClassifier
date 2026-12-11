@@ -3,8 +3,8 @@
 # The trained model will be saved for later use in the FruitRecognition.
 
 import tensorflow as tf
-from tensorflow import keras
-from tensorflow.keras import layers
+from tensorflow import keras # type: ignore
+from tensorflow.keras import layers # type: ignore
 
 # Load images from the dataset folder, resize them to 224x224, and split into 80% training and 20% validation
 
