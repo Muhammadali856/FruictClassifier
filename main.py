@@ -1,3 +1,7 @@
+# Hiding TensorFlow logs to avoid cluttering the output with unnecessary information
+import os
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+
 from io import BytesIO
 from pathlib import Path
 
@@ -22,8 +26,10 @@ MODEL_PATH = BASE_DIR / "fruit_classifier_model_1.keras"
 
 model = tf.keras.models.load_model(MODEL_PATH)
 
-# Must match the alphabetical class order used during training
-CLASS_NAMES = ["Apple", "Banana", "Orange"]
+
+
+
+CLASS_NAMES = ["Apple", "Avocado","Banana", "Cherry", "Cucumber", "Dates", "Grape", "Kiwi", "Orange", "Strawberry"]
 
 
 # --------------------------------------------------

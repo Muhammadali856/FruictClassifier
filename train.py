@@ -2,14 +2,19 @@
 # In this file I will train my own AI model using the MobileNetV2 architecture and a dataset of fruit images. 
 # The trained model will be saved for later use in the FruitRecognition.
 
+# Hiding TensorFlow logs to avoid cluttering the output with unnecessary information
+import os
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+
 import tensorflow as tf
+from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow import keras # type: ignore
 from tensorflow.keras import layers # type: ignore
 
 # Load images from the dataset folder, resize them to 224x224, and split into 80% training and 20% validation
 
 train_data, val_data = keras.utils.image_dataset_from_directory(
-    "dataset",
+    "/home/ali_2007/dataset",
     image_size=(224, 224),
     batch_size=32,
     validation_split=0.2,
@@ -46,10 +51,17 @@ model.compile(
     metrics=["accuracy"]
 )
 
+early_stopping = EarlyStopping(
+    monitor="val_loss",
+    patience=3,
+    restore_best_weights=True
+)
+
 history = model.fit(
     train_data,
     validation_data=val_data,
-    epochs=5
+    epochs=20,
+    callbacks=[early_stopping]
 )
 
 model.save("fruit_classifier_model_1.keras")  # Save the trained model for later use
