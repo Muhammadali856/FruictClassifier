@@ -14,6 +14,8 @@ from tensorflow.keras import layers # type: ignore
 # Load images from the dataset folder, resize them to 224x224, and split into 80% training and 20% validation
 
 train_data, val_data = keras.utils.image_dataset_from_directory(
+    # This road is used for the ubuntu direction. Because for the ubuntu OS it is better to copy dataset.
+    # All images and dataset is copied and then trained for the gpu usage
     "/home/ali_2007/dataset",
     image_size=(224, 224),
     batch_size=32,
@@ -22,23 +24,27 @@ train_data, val_data = keras.utils.image_dataset_from_directory(
     seed=42
 )
 
-# Now I need to download the pretrained MobileNetV2 model without its 1000 classes
+# Now I need to download the pretrained EfficientNetV2B0 model without its 1000 classes
 
-base_model = keras.applications.MobileNetV2(
+base_model = keras.applications.EfficientNetV2B0(
     input_shape=(224, 224, 3),
     include_top=False,
-    weights="imagenet"
+    weights="imagenet",
+    include_preprocessing=True
 )
 
 base_model.trainable = False  # Freeze the base model to prevent its weights from being updated during training
 
-# Creating a classification model using MobileNetV2 with 3 output classes
+data_augmentation = keras.Sequential([
+    layers.RandomFlip("horizontal"),
+    layers.RandomRotation(0.15),
+    layers.RandomZoom(0.15),
+    layers.RandomContrast(0.2),
+])
 
 inputs = keras.Input(shape=(224, 224, 3))
-
-x = layers.Rescaling(1./127.5, offset=-1)(inputs)  # Rescale pixel values to [-1, 1]
-
-x = base_model(x, training=False)  # Pass the inputs through the base model
+x = data_augmentation(inputs)  # Apply data augmentation    
+x = base_model(inputs, training=False)  # Pass the inputs through the base model
 x = layers.GlobalAveragePooling2D()(x)  # Global average pooling to reduce the spatial dimensions
 
 outputs = layers.Dense(len(train_data.class_names), activation="softmax")(x)  # Final dense layer with softmax activation for 3 classes

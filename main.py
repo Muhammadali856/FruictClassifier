@@ -29,7 +29,7 @@ model = tf.keras.models.load_model(MODEL_PATH)
 
 
 
-CLASS_NAMES = ["Apple", "Avocado","Banana", "Cherry", "Cucumber", "Dates", "Grape", "Kiwi", "Orange", "Strawberry"]
+CLASS_NAMES = ["Apple", "Banana", "Cherry", "Grape",]
 
 
 # --------------------------------------------------
@@ -293,9 +293,7 @@ class FruitClassifierApp:
                 results,
                 start=1
             ):
-                print(
-                    f"{i}. {name}: {score:.2%}"
-                )
+                print(f"{i}. {name}: {score:.2%}")
 
 
             self.result_var.set(
